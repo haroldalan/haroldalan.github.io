@@ -1,0 +1,31 @@
+# Node modules
+node_modules/
+
+# Temporary files
+*.log
+Thumbs.db
+.DS_Store
+
+# Scraped third-party domains — not needed for the site
+# (the site loads its own copies of these from framerusercontent.com)
+a5.behance.net/
+cdn.jsdelivr.net/
+cdnjs.cloudflare.com/
+charades-app-ten.vercel.app/
+drive.google.com/
+events.framer.com/
+fonts.googleapis.com/
+fonts.gstatic.com/
+gen-ppt-nu.vercel.app/
+mir-s3-cdn-cf.behance.net/
+modi-travel-tracker.vercel.app/
+pps.services.adobe.com/
+ssl.gstatic.com/
+static.figma.com/
+use.typekit.net/
+www.behance.net/
+www.figma.com/
+www.google.com/
+www.googletagmanager.com/
+www.gstatic.com/
+www.linkedin.com/
