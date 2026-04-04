@@ -17,6 +17,71 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QK27CFSD6T');</script>
   <!-- Styles -->
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ── Hero layout: text left, photo right ───────────────── */
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: var(--sp-12);
+    }
+    .hero__photo {
+      width: clamp(140px, 18vw, 220px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    @media (max-width: 560px) {
+      .hero__inner {
+        grid-template-columns: 1fr;
+      }
+      .hero__photo {
+        display: none; /* Hide on very small screens to keep layout clean */
+      }
+    }
+
+    /* ── Rotating word animation ────────────────────────────── */
+    .hero__title .word-rotator {
+      display: inline-block;
+      position: relative;
+      /* Reserve enough height so layout never jumps */
+      height: 1.1em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .word-rotator__inner {
+      display: flex;
+      flex-direction: column;
+      /* Each word is 1.1em tall; animation shifts upward by that amount */
+      animation: word-rotate 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .word-rotator__inner span {
+      display: block;
+      line-height: 1.1em;
+      height: 1.1em;
+      white-space: nowrap;
+    }
+    /* Pause on last frame briefly before looping */
+    @keyframes word-rotate {
+      0%   { transform: translateY(0); }
+      18%  { transform: translateY(0); }        /* "Designer" holds */
+      25%  { transform: translateY(-1.1em); }   /* slide to next */
+      43%  { transform: translateY(-1.1em); }   /* "Researcher" holds */
+      50%  { transform: translateY(-2.2em); }   /* slide to next */
+      68%  { transform: translateY(-2.2em); }   /* "Problem Solver" holds */
+      75%  { transform: translateY(-3.3em); }   /* slide to next */
+      93%  { transform: translateY(-3.3em); }   /* "Tinkerer" holds */
+      100% { transform: translateY(0); }        /* loop back silently */
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .word-rotator__inner { animation: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -42,12 +107,42 @@
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
-      <p class="hero__eyebrow">UX Designer · Coimbatore</p>
-      <h1 class="hero__title" id="hero-title">User Experience<br><em>Designer</em></h1>
-      <p class="hero__desc">With 2+ years of taking projects from conception to launch, I have a proven knack for delightful, functional design.</p>
-      <div class="hero__cta">
-        <a href="mailto:haroldalan1@gmail.com" class="btn btn--primary">Get in touch →</a>
-        <a href="https://www.linkedin.com/in/haroldalan/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">LinkedIn ↗</a>
+      <div class="hero__inner">
+
+        <!-- Left: text -->
+        <div class="hero__text">
+          <p class="hero__eyebrow">UX Designer · Coimbatore</p>
+          <h1 class="hero__title" id="hero-title">
+            User Experience<br>
+            <!-- Rotating word — cycles through 4 roles -->
+            <span class="word-rotator" aria-label="Designer">
+              <span class="word-rotator__inner" aria-hidden="true">
+                <span style="color:var(--accent)">Designer</span>
+                <span style="color:var(--accent)">Researcher</span>
+                <span style="color:var(--accent)">Problem Solver</span>
+                <span style="color:var(--accent)">Tinkerer</span>
+                <!-- Duplicate first item so the loop feels seamless -->
+                <span style="color:var(--accent)">Designer</span>
+              </span>
+            </span>
+          </h1>
+          <p class="hero__desc">With 2+ years of taking projects from conception to launch, I have a proven knack for delightful, functional design.</p>
+          <div class="hero__cta">
+            <a href="mailto:haroldalan1@gmail.com" class="btn btn--primary">Get in touch →</a>
+            <a href="https://www.linkedin.com/in/haroldalan/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Right: photo -->
+        <img
+          src="images/7mameelfbrnl9v3kzrhqiinkm.jpg"
+          alt="Harold Alan — UX Designer based in Coimbatore"
+          class="hero__photo"
+          width="220" height="220"
+          loading="eager"
+          decoding="async"
+        >
+
       </div>
     </div>
   </section>
@@ -65,13 +160,12 @@
         <!-- Card 1: DigiOD -->
         <a href="digiod-iris.html" class="work-card">
           <img
-            src="images/qdulvvp6l3gkfzuua5xtfnzmyhe.png"
+            src="images/ao5hhb4lqss5yd8ftj6vq1esfbw.png"
             alt="DigiOD IRIS case study preview"
             class="work-card__image"
             width="800" height="450"
             loading="lazy"
             decoding="async"
-            onerror="this.style.background='var(--surface-2)';this.removeAttribute('src')"
           >
           <div class="work-card__body">
             <div class="work-card__tags">
@@ -87,13 +181,12 @@
         <!-- Card 2: Reliance -->
         <a href="reliance-careers.html" class="work-card">
           <img
-            src="images/lnq5w3bwj1hpnjxhgp7d9qfvfmm.png"
+            src="images/bpvcg2vp9dinek7ewsewore745s.png"
             alt="Reliance Careers redesign preview"
             class="work-card__image"
             width="800" height="450"
             loading="lazy"
             decoding="async"
-            onerror="this.style.background='var(--surface-2)';this.removeAttribute('src')"
           >
           <div class="work-card__body">
             <div class="work-card__tags">
@@ -115,7 +208,6 @@
             width="800" height="450"
             loading="lazy"
             decoding="async"
-            onerror="this.style.background='var(--surface-2)';this.removeAttribute('src')"
           >
           <div class="work-card__body">
             <div class="work-card__tags">
@@ -131,13 +223,12 @@
         <!-- Card 4: Artbox -->
         <a href="https://www.behance.net/gallery/142585929/Artbox-A-Box-Full-of-Fun" target="_blank" rel="noopener noreferrer" class="work-card">
           <img
-            src="images/7qhbcb5dz4etrq0qdm4kvukocqg.png"
+            src="images/457hmfkwwvofsmjzbejjzyiklk.png"
             alt="Artbox mediatory system for artisans"
             class="work-card__image"
             width="800" height="450"
             loading="lazy"
             decoding="async"
-            onerror="this.style.background='var(--surface-2)';this.removeAttribute('src')"
           >
           <div class="work-card__body">
             <div class="work-card__tags">
