@@ -1,205 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Side Projects — Harold Alan</title>
-  <meta name="description" content="Custom tools built by Harold Alan — a PPT maker, PM tracker, charades assistant, and PDF merger." />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .sp-card {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      border: 1px solid var(--c-border);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      transition: box-shadow var(--t-med);
-    }
-    .sp-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
-    .sp-card-img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-      background: #f5f5f5;
-    }
-    .sp-card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 24px;
-      border-top: 1px solid var(--c-border);
-    }
-    .sp-card-sub {
-      font-family: "Inter", sans-serif;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--c-muted);
-      text-transform: uppercase;
-    }
-    .sp-card-title {
-      font-family: "Array Wide", sans-serif;
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1.2em;
-      color: var(--c-text);
-      margin-top: 4px;
-    }
-    .sp-card-desc {
-      font-family: "Inter", sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.5em;
-      color: var(--c-text);
-      max-width: 65ch;
-      margin-top: 4px;
-    }
-    .sp-card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-      font-family: "Inter", sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--c-text);
-      border: 1px solid var(--c-border);
-      border-radius: var(--radius-btn);
-      padding: 8px 16px;
-      width: fit-content;
-      text-decoration: none;
-      transition: border-color var(--t-fast), color var(--t-fast);
-    }
-    .sp-card-cta:hover { border-color: var(--c-accent); color: var(--c-accent); }
-  </style>
+  <meta name="description" content="Haven't we all had instances where the tools we have on hand are just not enough? Me too! So, I've made my own!">
+  <link rel="icon" href="images/brtbco2uuppju4sd3rr6vwexhk.jpeg">
+  <meta property="og:title" content="Side Projects — Harold Alan">
+  <meta property="og:description" content="Haven't we all had instances where the tools we have on hand are just not enough? Me too! So, I've made my own!">
+  <meta property="og:image" content="images/h2dcbnn3ph6ikuocgv7hjrtfrcg.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QK27CFSD6T"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QK27CFSD6T');</script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="nav">
-  <nav class="nav-inner" aria-label="Main navigation">
-    <a href="./" class="nav-logo" aria-label="Harold Alan — Home">
-      <img src="images/brtbco2uuppju4sd3rr6vwexhk.jpeg" alt="Harold Alan" width="44" height="44" loading="eager" />
-      <span class="nav-logo-text">HAROLD ALAN'S PORTFOLIO</span>
-    </a>
-    <div class="nav-links">
-      <a href="./side-projects" class="nav-link active" aria-current="page">Side Projects</a>
-      <a href="images/brtbco2uuppju4sd3rr6vwexhk.jpeg" class="nav-cta" target="_blank" rel="noopener noreferrer">Resume</a>
-    </div>
-  </nav>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html" class="nav__logo">Harold Alan</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="side-projects.html" aria-current="page">Side Projects</a></li>
+        <li><a href="mailto:haroldalan1@gmail.com" class="btn btn--ghost" style="padding:var(--sp-2) var(--sp-4);font-size:var(--text-xs)">Say Hello →</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<div class="marquee-section" aria-hidden="true">
-  <div class="marquee-track">
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-    <span class="marquee-item">✦ DESIGN x CODE</span>
-  </div>
-</div>
+<main id="main">
+  <div class="container">
 
-<main class="page-wrap">
-  <div class="page-content">
-    <div class="inner">
+    <!-- Page hero -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <h1 class="page-hero__title" id="page-title">Side Projects &amp; Tools</h1>
+      <p class="page-hero__desc">Haven't we all had instances where the tools we have on hand are just not enough? Me too! So, I've made my own!</p>
+    </section>
 
-      <div class="sp-intro fade-up">
-        <p class="sp-intro-label">Design x Code</p>
-        <h1 class="sp-intro-title">Side Projects</h1>
-        <p class="sp-intro-desc">Sometimes I think, “Wouldn't it be nice if something like that existed?” And since it doesn't, I just go ahead and make it myself.</p>
-      </div>
+    <!-- Projects grid -->
+    <!-- 
+      TO ADD A NEW PROJECT: copy one <article class="project-card"> block below,
+      update the image src, title, description, status, and link href.
+      That's all you need to do!
+    -->
+    <section aria-labelledby="projects-heading">
+      <h2 class="sr-only" id="projects-heading">All side projects</h2>
+      <div class="projects-list">
 
-      <section aria-labelledby="sp-label">
-        <div class="col" style="gap:32px">
-          <p class="section-label" id="sp-label">SOME OF MY SIDE PROJECTS</p>
-          <div class="cards-grid">
-
-            <article class="sp-card fade-up">
-              <img class="sp-card-img" src="images/uon5gycxvnhu4jjthmzd4ehuyzk.jpg" alt="Aleph PPT Maker interface" width="836" height="470" loading="lazy" />
-              <div class="sp-card-body">
-                <p class="sp-card-sub">PPT Maker, Powered by ChatGPT</p>
-                <h2 class="sp-card-title">Aleph, a Multi Agent PPT Maker</h2>
-                <p class="sp-card-desc">Starting a presentation is a chore! Isn't it so hard? The blank canvas... the blinking cursor... the existential dread. That's why I built Aleph.</p>
-                <a href="https://gen-ppt-nu.vercel.app/" class="sp-card-cta" target="_blank" rel="noopener noreferrer">Make a PPT ↗</a>
-              </div>
-            </article>
-
-            <article class="sp-card fade-up">
-              <img class="sp-card-img" src="images/7mameelfbrnl9v3kzrhqiinkm.jpg" alt="Prime Minister Modi Tracker dashboard" width="1920" height="869" loading="lazy" />
-              <div class="sp-card-body">
-                <p class="sp-card-sub">Scraper to Track the PM</p>
-                <h2 class="sp-card-title">Prime Minister Modi Tracker</h2>
-                <p class="sp-card-desc">Haven't we all wondered what our PM is up to on a daily basis? No? Just me...? Well, that's a shame. I just hope this doesn't put me on a list. 🙂</p>
-                <a href="https://modi-travel-tracker.vercel.app/" class="sp-card-cta" target="_blank" rel="noopener noreferrer">Track the PM ↗</a>
-              </div>
-            </article>
-
-            <article class="sp-card fade-up">
-              <img class="sp-card-img" src="images/ossxssgym3qqryfcvl7jdae280.jpg" alt="Movie Generator for Charades" width="1162" height="869" loading="lazy" />
-              <div class="sp-card-body">
-                <p class="sp-card-sub">Charades Assistant, Powered by Gemini</p>
-                <h2 class="sp-card-title">Movie Generator for Charades</h2>
-                <p class="sp-card-desc">We've all been there — game night stalls because you're fresh out of movie titles, or worse, everyone keeps repeating the same ones.</p>
-                <a href="https://charades-app-ten.vercel.app/" class="sp-card-cta" target="_blank" rel="noopener noreferrer">Generate Movie ↗</a>
-              </div>
-            </article>
-
-            <article class="sp-card fade-up">
-              <img class="sp-card-img" src="images/i5zfh8srvyievxgytifwqyafo.jpg" alt="Merge PDFs or Images desktop app" width="256" height="256" loading="lazy" />
-              <div class="sp-card-body">
-                <p class="sp-card-sub">Executable with Python Backend</p>
-                <h2 class="sp-card-title">Merge, Unlimited PDFs or Images</h2>
-                <p class="sp-card-desc">For those times when you have tons of PDFs to merge but ILovePDF has a limit on how many you can merge at once.</p>
-                <a href="https://drive.google.com/file/d/1xOy68vBixHXukXs-mjSz4v36UnNgCpFo/view?usp=sharing" class="sp-card-cta" target="_blank" rel="noopener noreferrer">Get App ↗</a>
-              </div>
-            </article>
-
+        <!-- Project: Pocketsave -->
+        <article class="project-card">
+          <img
+            src="images/nwsvb1myfwzjkv2h1p9aqnopfxq.png"
+            alt="Pocketsave app interface"
+            class="project-card__image"
+            width="600" height="400"
+            loading="lazy"
+            decoding="async"
+            onerror="this.style.background='var(--surface-2)';this.removeAttribute('src')"
+          >
+          <div class="project-card__body">
+            <h3 class="project-card__title">Pocketsave</h3>
+            <p class="project-card__desc">A simple savings tracker that helps you stay on top of your financial goals without the complexity of full budgeting apps.</p>
+            <div class="project-card__footer">
+              <span class="tag">Design</span>
+              <span class="project-card__status">In progress</span>
+            </div>
           </div>
-        </div>
-      </section>
+        </article>
 
-      <section aria-label="Companies Harold Alan has worked with" class="companies-strip fade-up">
-        <img src="images/kpadvt6tlo5n0yac9tubwddhsq.png" alt="Companies Harold Alan has worked with" width="1100" height="60" loading="lazy" />
-      </section>
+        <!-- Project: Placeholder 2 — add more as you build them -->
+        <!-- Example:
+        <article class="project-card">
+          <img src="images/YOUR-IMAGE.png" alt="Your project" class="project-card__image" width="600" height="400" loading="lazy">
+          <div class="project-card__body">
+            <h3 class="project-card__title">Your Project Name</h3>
+            <p class="project-card__desc">Short description of what it does and why you built it.</p>
+            <div class="project-card__footer">
+              <span class="tag">Tool</span>
+              <a href="YOUR-LINK" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" style="padding:var(--sp-1) var(--sp-3);font-size:var(--text-xs)">View →</a>
+            </div>
+          </div>
+        </article>
+        -->
 
-    </div>
+      </div>
+    </section>
+
   </div>
 </main>
 
-<footer class="footer">
-  <p>EVERYTHING I DO IS DONE WITH 💗</p>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__inner">
+      <p class="footer__copy">© 2024 Harold Alan. All rights reserved.</p>
+      <ul class="footer__links" role="list">
+        <li><a href="mailto:haroldalan1@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/haroldalan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.behance.net/haroldalan" target="_blank" rel="noopener noreferrer">Behance</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>
 
-<script>
-(function() {
-  var els = document.querySelectorAll('.fade-up');
-  if (!window.IntersectionObserver) {
-    els.forEach(function(el) { el.style.opacity='1'; el.style.transform='none'; });
-    return;
-  }
-  var obs = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.style.animationPlayState = 'running';
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  els.forEach(function(el, i) {
-    el.style.animationDelay = (i * 0.08) + 's';
-    el.style.animationPlayState = 'paused';
-    obs.observe(el);
-  });
-})();
-</script>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
 
 </body>
 </html>
