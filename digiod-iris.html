@@ -3,29 +3,328 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DigiOD × IRIS — Harold Alan</title>
-  <meta name="description" content="A detailed case study on how I added the DigiOD feature to the IRIS Business app, from initial brief to final solution.">
+  <title>YES BANK iris Business: DigiOD Case Study | T Harold Alan</title>
+  <meta name="description" content="End-to-end UX and product case study adding instant ₹15L MSME Digital Overdraft (DigiOD) to YES BANK's iris Business app (~1L+ users).">
   <link rel="icon" href="images/brtbco2uuppju4sd3rr6vwexhk.jpeg">
-  <meta property="og:title" content="Crafting the Ideal DigiOD Experience — Harold Alan">
-  <meta property="og:description" content="A detailed case study on how I added the DigiOD feature to the IRIS Business app.">
-  <meta property="og:image" content="images/qdulvvp6l3gkfzuua5xtfnzmyhe.png">
+  <link rel="canonical" href="https://haroldalan.github.io/digiod-iris">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haroldalan.github.io/digiod-iris">
+  <meta property="og:title" content="YES BANK iris Business: DigiOD Case Study">
+  <meta property="og:description" content="End-to-end UX and product case study adding instant ₹15L MSME Digital Overdraft to YES BANK's iris Business app (~1L+ users).">
+  <meta property="og:image" content="https://haroldalan.github.io/images/digiod-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YES BANK iris Business: DigiOD Case Study">
+  <meta name="twitter:description" content="End-to-end UX and product case study adding instant ₹15L MSME Digital Overdraft to YES BANK's iris Business app (~1L+ users).">
+  <meta name="twitter:image" content="https://haroldalan.github.io/images/digiod-og.png">
+
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QK27CFSD6T"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QK27CFSD6T');</script>
+
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Page-scoped overrides for standalone DigiOD case study */
+    .case-hero {
+      padding-block: clamp(var(--sp-10), 5vw, var(--sp-16)) 0;
+    }
+    .confidential-note {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: var(--sp-2) var(--sp-4);
+      margin-bottom: var(--sp-6);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      max-width: 100%;
+    }
+    .case-hero__title {
+      max-width: 24ch;
+    }
+    .case-hero__cover-wrap {
+      margin-top: var(--sp-8);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: #dad6df;
+      box-shadow: var(--shadow-md);
+    }
+    .case-hero__cover-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Meta bar */
+    .case-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--sp-6);
+    }
+
+    /* Overview details list */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-4);
+      margin-block: var(--sp-6) var(--sp-8);
+    }
+    @media (min-width: 640px) {
+      .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-5);
+    }
+    .overview-card--full {
+      grid-column: 1 / -1;
+    }
+    .overview-card__label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--sp-2);
+    }
+    .overview-card p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 100%;
+    }
+
+    /* Problem statement highlight */
+    .problem-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-6) var(--sp-8);
+      margin-block: var(--sp-6) var(--sp-8);
+      box-shadow: var(--shadow-sm);
+    }
+    .problem-box p {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    /* Stakeholder & journey pull quotes */
+    .pull-quote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--sp-5) var(--sp-6);
+      margin-block: var(--sp-8);
+    }
+    .pull-quote p {
+      margin: 0;
+      font-size: var(--text-base);
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.65;
+      max-width: 100%;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--sp-3);
+      font-size: var(--text-xs);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    /* Persona card */
+    .persona-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-5);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--sp-6);
+      margin-block: var(--sp-6) var(--sp-8);
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) {
+      .persona-card {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+    .persona-card__avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+    }
+    .persona-card__name {
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: var(--sp-2);
+    }
+    .persona-card__quote {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 100%;
+    }
+
+    /* Figures & responsive grids */
+    .case-figure {
+      margin-block: var(--sp-8);
+    }
+    .case-figure img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: zoom-in;
+    }
+    .case-figure figcaption {
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: var(--sp-3);
+      max-width: 100%;
+    }
+
+    .media-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+      margin-block: var(--sp-8);
+    }
+    @media (min-width: 640px) {
+      .media-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .media-grid-2 figure {
+      margin: 0;
+    }
+    .media-grid-2 img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: zoom-in;
+    }
+    .media-grid-2 figcaption {
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: var(--sp-3);
+      max-width: 100%;
+    }
+
+    /* Phone mockups: 2-up centered & 4-up key screens */
+    .phone-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-6);
+      max-width: 620px;
+      margin: var(--sp-8) auto;
+    }
+    .phone-grid-2 figure {
+      margin: 0;
+      text-align: center;
+    }
+    .phone-grid-2 img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      cursor: zoom-in;
+    }
+    .phone-grid-2 figcaption {
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: var(--sp-3);
+      max-width: 100%;
+    }
+
+    .screens-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-5);
+      margin-block: var(--sp-8);
+    }
+    @media (min-width: 768px) {
+      .screens-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .screens-grid-4 img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      cursor: zoom-in;
+    }
+
+    /* Lightbox dialog for inspecting wireframes and screens */
+    dialog.lightbox {
+      border: none;
+      padding: var(--sp-4);
+      background: transparent;
+      max-width: 96vw;
+      max-height: 96vh;
+      margin: auto;
+      overflow: visible;
+    }
+    dialog.lightbox::backdrop {
+      background: rgba(20, 18, 16, 0.84);
+      backdrop-filter: blur(4px);
+    }
+    dialog.lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      background: #fff;
+      cursor: zoom-out;
+    }
+  </style>
 </head>
-<body>
+<body id="top">
 
 <a href="#main" class="skip-link">Skip to content</a>
 
 <header class="site-header">
   <div class="container">
-    <nav class="nav" aria-label="Main navigation">
-      <a href="index.html" class="nav__logo">Harold Alan</a>
+    <nav class="nav" aria-label="Case study navigation">
+      <a href="#top" class="nav__logo">T Harold Alan</a>
       <ul class="nav__links" role="list">
-        <li><a href="index.html">Work</a></li>
-        <li><a href="side-projects.html">Side Projects</a></li>
-        <li><a href="mailto:haroldalan1@gmail.com" class="btn btn--ghost" style="padding:var(--sp-2) var(--sp-4);font-size:var(--text-xs)">Say Hello →</a></li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/tharoldalan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--ghost"
+            style="padding:var(--sp-2) var(--sp-4);font-size:var(--text-xs)"
+          >LinkedIn &#8599;</a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -34,31 +333,41 @@
 <main id="main">
 
   <!-- Case study hero -->
-  <div class="case-hero">
+  <section class="case-hero">
     <div class="container">
-      <a href="index.html" class="case-hero__back">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        Back to work
-      </a>
+      <p class="confidential-note">
+        <span aria-hidden="true">&#128679;</span>
+        <span>Confidential. Please do not share any media. This case study is shared purely for your perusal.</span>
+      </p>
+
       <div class="case-hero__tags">
-        <span class="tag">UX Design</span>
+        <span class="tag">YES BANK &middot; iris Business</span>
+        <span class="tag">MSME Lending</span>
         <span class="tag">Mobile App</span>
         <span class="tag">Case Study</span>
       </div>
+
       <h1 class="case-hero__title">Crafting the Ideal DigiOD Experience</h1>
-      <p class="case-hero__desc">A detailed case study on how I added the DigiOD feature to the IRIS Business app, covering everything from the initial brief to the final solution.</p>
+      <p class="case-hero__desc">
+        Adding the new DigiOD (Digital Overdraft) feature to YES BANK&rsquo;s iris Business app, and ensuring a seamless user experience from discovery to application completion.
+      </p>
     </div>
+
     <div class="container--wide">
-      <img
-        src="images/qdulvvp6l3gkfzuua5xtfnzmyhe.png"
-        alt="DigiOD feature in the IRIS Business app — full cover"
-        class="case-hero__cover"
-        width="1200" height="525"
-        decoding="async"
-        onerror="this.style.background='var(--surface)';this.removeAttribute('src')"
-      >
+      <div class="case-hero__cover-wrap">
+        <picture>
+          <source media="(max-width: 640px)" srcset="images/pize8ro1kvrachcrthuhjislg44.png">
+          <img
+            src="images/ao5hhb4lqss5yd8ftj6vq1esfbw.png"
+            alt="YES BANK x ScreenRoot: Crafting the Ideal DigiOD Experience on iris Business"
+            width="3840"
+            height="2160"
+            loading="eager"
+          >
+        </picture>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- Case body -->
   <div class="case-layout">
@@ -67,94 +376,441 @@
       <!-- Meta bar -->
       <div class="case-meta" role="list">
         <div class="case-meta__item" role="listitem">
-          <p class="case-meta__label">Role</p>
-          <p class="case-meta__value">UX Designer</p>
+          <p class="case-meta__label">Client &amp; Product</p>
+          <p class="case-meta__value">YES BANK &middot; iris Business</p>
         </div>
         <div class="case-meta__item" role="listitem">
-          <p class="case-meta__label">Company</p>
-          <p class="case-meta__value">IRIS Business Services</p>
+          <p class="case-meta__label">My Role</p>
+          <p class="case-meta__value">UX Researcher &amp; UX Designer</p>
         </div>
         <div class="case-meta__item" role="listitem">
-          <p class="case-meta__label">Platform</p>
-          <p class="case-meta__value">iOS &amp; Android</p>
+          <p class="case-meta__label">Team &amp; Timeline</p>
+          <p class="case-meta__value">Team of 5 &middot; 2 weeks</p>
         </div>
         <div class="case-meta__item" role="listitem">
-          <p class="case-meta__label">Year</p>
-          <p class="case-meta__value">2023</p>
+          <p class="case-meta__label">Outcome</p>
+          <p class="case-meta__value">Launched to ~1L+ MSME users</p>
         </div>
       </div>
 
-      <!-- ── Prose ── -->
-      <!--
-        EDITING THIS PAGE:
-        Each <section> is a chapter of the case study.
-        Edit the text inside <p> tags freely.
-        To add an image, copy this snippet inside any section:
+      <article class="prose">
 
-        <figure class="case-image">
-          <img src="images/YOUR-FILE.png" alt="Description" width="960" height="540" loading="lazy">
-          <figcaption>Optional caption</figcaption>
-        </figure>
-
-        For a full-width image, use class="case-image case-image--wide" instead.
-      -->
-
-      <article class="prose" aria-label="Case study content">
-
-        <section>
-          <h2>The Brief</h2>
-          <p>IRIS Business Services needed to expand their flagship IRIS Business app with a new feature called DigiOD — a digital overdraft facility that allows business users to access short-term credit directly within the app.</p>
-          <p>My task was to design the end-to-end user experience for this feature: from onboarding new users to the facility, through application, approval, and repayment flows.</p>
+        <!-- Project Overview -->
+        <section aria-labelledby="overview-heading">
+          <h2 id="overview-heading">Project Overview</h2>
+          <div class="overview-grid">
+            <div class="overview-card overview-card--full">
+              <p class="overview-card__label">Project Brief</p>
+              <p>Add the new DigiOD (Digital Overdraft) feature to iris Business, and ensure a seamless user experience from discovery to application completion.</p>
+            </div>
+            <div class="overview-card overview-card--full">
+              <p class="overview-card__label">Context</p>
+              <p>iris Business is YES BANK&rsquo;s business banking app, targeted at micro, small and medium enterprise (MSME) customers. In Phase 2 of the app&rsquo;s development, the team set out to integrate YES DigiOD, an instant, collateral-free overdraft of up to &#8377;15 lakhs, into the mobile experience.</p>
+            </div>
+            <div class="overview-card">
+              <p class="overview-card__label">My Role</p>
+              <p>UX Researcher &amp; UX Designer. I led the end-to-end UX process (research, design, walkthroughs, and iteration) for the DigiOD feature.</p>
+            </div>
+            <div class="overview-card">
+              <p class="overview-card__label">Team &amp; Timeline</p>
+              <p>A cross-functional team of 5 (UX, UI, PM, 2 stakeholders). 2 weeks (1 week in research, 1 week in design).</p>
+            </div>
+            <div class="overview-card">
+              <p class="overview-card__label">Responsibilities</p>
+              <p>Stakeholder interviews, persona creation, journey mapping, wireframing, prototyping, usability testing, and final visual design.</p>
+            </div>
+            <div class="overview-card">
+              <p class="overview-card__label">Outcome</p>
+              <p>Successful launch of the DigiOD feature to ~1L+ users. The percentage rate for increase in sign-ups is confidential.</p>
+            </div>
+          </div>
         </section>
 
-        <section>
-          <h2>Understanding the Problem</h2>
-          <p>Before touching any wireframes, I spent time understanding the existing app's design language, the target user's mental model around overdrafts, and the regulatory constraints that shape financial product UX in India.</p>
+        <!-- Empathising with the Problem -->
+        <section aria-labelledby="empathy-heading">
+          <h2 id="empathy-heading">Empathising with the Problem</h2>
+          <p>
+            Many small business owners occasionally need a quick cash flow boost, usually to purchase urgent inventory or bridge a short-term gap. YES BANK offered an overdraft facility (DigiOD) for this purpose, but previously, customers accessed it via a clunky desktop portal or by contacting their relationship manager. The challenge was to seamlessly integrate DigiOD into the mobile app, making it easy for busy business users to discover the feature and complete an overdraft application on a need basis.
+          </p>
+        </section>
+
+        <!-- User Research & Insights -->
+        <section aria-labelledby="research-heading">
+          <h2 id="research-heading">User Research &amp; Insights</h2>
+          <p>To ground the design in user needs, I led a brief but intensive research phase:</p>
+          <ul>
+            <li>
+              <strong>Stakeholder Interviews:</strong> Interviewed YES BANK&rsquo;s DigiOD product team to understand business requirements and known user pain points.
+            </li>
+            <li>
+              <strong>User Interview:</strong> Due to time constraints, the stakeholders decided to proceed without formal user interviews. However, since our agency is an MSME, I arranged a brief conversation with our head of finance to better understand this product segment and its use cases.
+            </li>
+            <li>
+              <strong>Competitive Analysis:</strong> Reviewed how other banks&rsquo; apps (HDFC, Axis, and IDFC) handle loan or credit features, noting patterns like prominent features, number of screens, disclosure of information capture fields, and number of clicks.
+            </li>
+          </ul>
+
+          <div class="media-grid-2">
+            <figure>
+              <img
+                src="images/fauhgv08tvov9vg655ncwz6cv9m.png"
+                alt="Competitive Analysis: Axis Bank's loan journey"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                data-zoom
+              >
+              <figcaption>Competitive Analysis: Axis Bank&rsquo;s loan journey</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="images/f5fjwzadcvipq0vw7pbmurlzgay.png"
+                alt="Competitive Analysis: Comparison with YES BANK's journey"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                data-zoom
+              >
+              <figcaption>Competitive Analysis: Comparison with YES BANK&rsquo;s journey</figcaption>
+            </figure>
+          </div>
+
+          <figure class="case-figure">
+            <img
+              src="images/pltkne4f768k5jjzj4uiasqn40.png"
+              alt="Affinity mapping board from DigiOD research"
+              width="5032"
+              height="3696"
+              loading="lazy"
+              data-zoom
+            >
+            <figcaption>Affinity mapping (click to zoom)</figcaption>
+          </figure>
+
+          <blockquote class="pull-quote">
+            <p>&ldquo;When I&rsquo;m low on funds, I need a solution fast&hellip; I don&rsquo;t have time for a lengthy process.&rdquo;</p>
+            <cite>Quote from a stakeholder interview</cite>
+          </blockquote>
+
+          <h3>Key Findings</h3>
+          <p>Based on the research, I identified several factors to incorporate while crafting the DigiOD experience:</p>
+          <ul>
+            <li>
+              <strong>Working Capital Focus:</strong> Business users see overdrafts primarily as a tool for short-term working capital needs, not long-term financing. This meant our design should emphasise speed and convenience over extensive customisation.
+            </li>
+            <li>
+              <strong>Just-in-Time Usage:</strong> Users typically apply for overdrafts at the last minute when a need arises, rather than planning well in advance. The implication: the app&rsquo;s DigiOD entry point must be immediately visible and enticing when that moment of need strikes.
+            </li>
+            <li>
+              <strong>Non-Linear Completion:</strong> The application process is often not completed in one go. Users may start an application during a busy workday and want to finish it later. We needed to support saving progress and gently remind users to complete the process.
+            </li>
+            <li>
+              <strong>Lack of Familiarity:</strong> Many users aren&rsquo;t familiar with what DigiOD is or how it works. When I discussed the project with my colleagues, some of them even asked, &ldquo;Is this a loan or something else?&rdquo; This highlighted the importance of educating users within the flow (through FAQs or tooltips) and using clear language (e.g., spelling out &ldquo;Digital Overdraft&rdquo; alongside the DigiOD term).
+            </li>
+          </ul>
+        </section>
+
+        <!-- Persona -->
+        <section aria-labelledby="persona-heading">
+          <h2 id="persona-heading">Persona: Meet Sameer, Our Target User</h2>
+          <p>To humanise our insights, I created a persona representing our core user group:</p>
+
+          <div class="persona-card">
+            <img
+              class="persona-card__avatar"
+              src="images/0ewajn2iew2bmejan67oyg1ejfc.png"
+              alt="Sameer Sharma, 38, small retail shop owner"
+              width="750"
+              height="500"
+              loading="lazy"
+            >
+            <div>
+              <p class="persona-card__name">Sameer Sharma, 38, Small retail shop owner</p>
+              <p class="persona-card__quote">
+                &ldquo;I don&rsquo;t mind paying a bit of interest for a short-term boost, I just need to be sure I can get funds right when I need them without jumping through hoops.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <h3>Background</h3>
+          <p>Owns a local hardware supply store with 5 employees. Tech-savvy in daily life (uses WhatsApp, mobile banking), but extremely busy managing operations.</p>
+
+          <h3>Goals</h3>
+          <p>Maintain smooth cash flow for his business. If a large order comes in or a payment is delayed, he needs quick access to extra funds to pay suppliers and staff. Values speed and reliability.</p>
+
+          <h3>Frustrations</h3>
+          <p>Hates paperwork and long bank processes. Often discovers the need for funds at the last minute. Previously gave up on applying using the portal because it was too time-consuming. No patience for banking jargon. Terms like &ldquo;overdraft&rdquo; or &ldquo;DigiOD&rdquo; are confusing without explanation.</p>
+
+          <h3>Needs in an Overdraft Application</h3>
+          <ul>
+            <li>Instant clarity on how much credit he can get</li>
+            <li>Minimal form-filling</li>
+            <li>Ability to pause if interrupted</li>
+            <li>Confidence that he&rsquo;s making the right choice (through trustworthy info, validation or support)</li>
+          </ul>
+          <p>By referring back to &ldquo;Sameer&rdquo; throughout the design, I ensured the DigiOD experience would genuinely fit into our users&rsquo; lives and contexts.</p>
+        </section>
+
+        <!-- Journey Mapping -->
+        <section aria-labelledby="journey-heading">
+          <h2 id="journey-heading">Journey Mapping</h2>
+          <p>Next, I mapped out the user journey for applying for an overdraft, both before and after our proposed solution:</p>
+
+          <h3>Current Journey (Before DigiOD in-app)</h3>
+          <figure class="case-figure">
+            <picture>
+              <source media="(max-width: 640px)" srcset="images/qujwh4jpxtpwq5exd0vaa0iwz0.png">
+              <img
+                src="images/uzl90frxhfobamquqsxwgad28.png"
+                alt="Current overdraft application journey before DigiOD in-app"
+                width="1601"
+                height="332"
+                loading="lazy"
+                data-zoom
+              >
+            </picture>
+          </figure>
+
+          <p><strong>Pain points:</strong></p>
+          <ul>
+            <li>Low awareness, no easy discovery.</li>
+            <li>No mobile access; cumbersome to get started.</li>
+            <li>Tedious form, can&rsquo;t save progress, confusing language.</li>
+            <li>Lack of status updates, no instant feedback.</li>
+            <li>Process feels slow, disconnected from daily operations.</li>
+          </ul>
+
+          <h3>Ideal Journey (With DigiOD in-app)</h3>
+          <figure class="case-figure">
+            <picture>
+              <source media="(max-width: 640px)" srcset="images/nrennprnz28a1dfalxkdesk5le.png">
+              <img
+                src="images/mdvyhl3lbzfqwqb5yqftyv3lc4.png"
+                alt="Ideal overdraft application journey with DigiOD in-app"
+                width="1601"
+                height="362"
+                loading="lazy"
+                data-zoom
+              >
+            </picture>
+          </figure>
+          <p>Autosaving after each step and providing appropriate tooltips throughout the journey would ensure that users never feel overwhelmed.</p>
+        </section>
+
+        <!-- Defining the Problem Statement -->
+        <section aria-labelledby="problem-heading">
+          <h2 id="problem-heading">Defining the Problem Statement</h2>
+          <p>Mapping the journey clarified where our design needed to excel, bringing us to our problem statement:</p>
+          <div class="problem-box">
+            <p>
+              Design the DigiOD application flow for the iris Business app with prominent entry points, a short and segmented application flow, the ability to save progress, and educational touchpoints.
+            </p>
+          </div>
+        </section>
+
+        <!-- Ideation & Wireframing -->
+        <section aria-labelledby="ideation-heading">
+          <h2 id="ideation-heading">Ideation &amp; Wireframing</h2>
+          <p>
+            With a clear problem definition and user journey in mind, I moved into ideation. Partnering up with Kaushik, a senior designer, I generated ideas addressing each key user need.
+          </p>
+          <p>
+            With the various requirements in mind, such as entry points, application flow, minimizing input effort, and user education, I sketched out different user flow possibilities in my notebook:
+          </p>
+
+          <figure class="case-figure">
+            <img
+              src="images/yzx0oz3fjnha0fpafvu88bl4bik.jpg"
+              alt="Pen-and-paper notebook sketches exploring DigiOD user flows"
+              width="1920"
+              height="702"
+              loading="lazy"
+              data-zoom
+            >
+            <figcaption>Pen-and-paper ideation sketches (click to zoom)</figcaption>
+          </figure>
+
+          <p>
+            With the clarity gained from pen-and-paper wireframes, I translated them into low-fidelity wireframes in Figma to visualize the flow. They were then iterated internally, incorporating feedback from the PM and tech lead (to ensure feasibility and suitability for a fast development timeline).
+          </p>
+
+          <figure class="case-figure">
+            <img
+              src="images/p3fpdfu2z3dxitcxia6hli4x5s.png"
+              alt="Low-fidelity DigiOD wireframes and edge-case states in Figma"
+              width="2302"
+              height="3380"
+              loading="lazy"
+              data-zoom
+            >
+            <figcaption>Low-fidelity wireframes and edge-case states in Figma (click to zoom)</figcaption>
+          </figure>
+        </section>
+
+        <!-- Design Solutions & Key Features -->
+        <section aria-labelledby="solutions-heading">
+          <h2 id="solutions-heading">Design Solutions &amp; Key Features</h2>
+          <p>
+            With feedback from wireframes, we progressed to high-fidelity mockups and defined the key design solutions addressing our initial challenges. Here are the core elements of the final design and how they map to user needs:
+          </p>
+
+          <h3>Prominent Feature Introduction (Awareness)</h3>
+          <p>
+            To counter one of the major problems we had identified, unfamiliarity around the product, I decided to prominently showcase DigiOD on the homepage with a banner. Featuring a short, catchy heading with compelling number offerings along with a subline to explain its benefits, the banner provided an engaging introduction to the product.
+          </p>
+          <p>
+            This ensured that busy users like Sameer notice the feature exists the moment they log in.
+          </p>
+
+          <div class="phone-grid-2">
+            <figure>
+              <img
+                src="images/sgmkhv63ossb1jhw0fhssphmqw.png"
+                alt="DigiOD banner touchpoint on iris Business home screen"
+                width="1900"
+                height="3788"
+                loading="lazy"
+                data-zoom
+              >
+              <figcaption>Banner touchpoint</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="images/x6npmgfqgqybrowz3ulqyux23k.png"
+                alt="DigiOD banner CTA updating to Resume from Step 2/4"
+                width="1900"
+                height="3788"
+                loading="lazy"
+                data-zoom
+              >
+              <figcaption>CTA updates to &lsquo;Resume&rsquo;</figcaption>
+            </figure>
+          </div>
+
+          <h3>Guided Multi-Step Application (Completeness)</h3>
+          <p>
+            Once we had successfully engaged the customer through the banner, the next step was to guide them through the application process, i.e. ensuring they completed it.
+          </p>
+          <p>
+            To make it easy for users, I split the application process into four simple steps with a progress indicator. Each step has a clear title (e.g., &ldquo;Offer Customisation,&rdquo; &ldquo;Pay Processing Fees,&rdquo; etc.) to set expectations. After completing a step, the app automatically saves the data. Users can exit and later see a &ldquo;Resume your DigiOD application&rdquo; prompt (the CTA on the banner changes to &ldquo;Resume from Step 2/4&rdquo; if an application is in progress). This stepper approach encourages users to complete the process, even if they pause mid-way.
+          </p>
+
+          <h3>Minimal Input &amp; Smart Defaults (Speed)</h3>
+          <p>
+            To address the &ldquo;last-minute&rdquo; nature of usage, the UI subtly creates a sense of urgency. For example, the card component in the offer selection screen includes a nudge like &ldquo;Offer expires in 2 months&rdquo; or displays a limited-time low interest rate to encourage immediate action.
+          </p>
+
+          <div class="phone-grid-2">
+            <figure>
+              <img
+                src="images/kcaofkkeqsddhbuewqmfnslbm.png"
+                alt="Offer cards with expiry nudges to encourage action"
+                width="1900"
+                height="3788"
+                loading="lazy"
+                data-zoom
+              >
+              <figcaption>Nudges provide a sense of urgency</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="images/kns1zxbwfitxdfq4g00knlbodq.png"
+                alt="In-flow FAQs explaining DigiOD in plain language"
+                width="1900"
+                height="3788"
+                loading="lazy"
+                data-zoom
+              >
+              <figcaption>FAQs to help aid new users</figcaption>
+            </figure>
+          </div>
+
+          <h3>In-Flow Education (Trust &amp; Clarity)</h3>
+          <p>
+            Recognising the knowledge gap, I baked help content into the design. There&rsquo;s a FAQ section explaining in plain language how the overdraft works, accessible from the offer selection page. During testing, we found stakeholders appreciated a quick FAQ like &ldquo;How is this different from a loan?&rdquo;.
+          </p>
+          <p>
+            Additionally, important terms have definitions in-line (for instance, when we mention the interest rate, a tooltip explains &ldquo;interest will be charged only on the amount you use, for the days you use it&rdquo;). These measures help avoid jargon in the UI and ensure even first-time users feel informed and confident rather than intimidated.
+          </p>
+          <p>
+            By focusing on these solutions, I created an experience tailored to user behavior and needs, by centering the design on Sameer.
+          </p>
 
           <div class="callout">
-            <p>"Business owners don't think about credit as a product — they think about it as a problem they need to solve right now. The design had to meet them at that moment of need."</p>
-          </div>
-
-          <p>I conducted stakeholder interviews with the product team and reviewed competitor offerings to identify where friction typically appears in digital lending flows.</p>
-        </section>
-
-        <section>
-          <h2>Key Insights</h2>
-          <div class="insight-grid">
-            <div class="insight-card">
-              <p class="insight-card__label">Trust</p>
-              <p class="insight-card__text">Users needed strong reassurance at every step that their data was safe and the process was legitimate.</p>
-            </div>
-            <div class="insight-card">
-              <p class="insight-card__label">Speed</p>
-              <p class="insight-card__text">The primary driver for using a digital OD facility is urgency — the flow had to feel fast, not bureaucratic.</p>
-            </div>
-            <div class="insight-card">
-              <p class="insight-card__label">Clarity</p>
-              <p class="insight-card__text">Jargon was a major barrier. Every term — interest, tenure, limit — needed plain-language explanation in context.</p>
-            </div>
+            <p>
+              <strong>Sameer&rsquo;s journey now:</strong> He opens the app &rarr; immediately sees the DigiOD offer &rarr; learns that he can get up to &#8377;15 lakhs instantly &rarr; selects what he needs on a slider &rarr; and with a quick review, he submits the request. If he gets distracted, the app brings him back later right where he left off. At all times, he knows what DigiOD is and isn&rsquo;t confused by terminology or process.
+            </p>
           </div>
         </section>
 
-        <section>
-          <h2>Design Process</h2>
-          <p>I mapped the full user journey across three stages: eligibility &amp; onboarding, application &amp; KYC, and active facility management. For each stage I identified the user's goal, their likely anxieties, and the actions they needed to take.</p>
-          <p>Low-fidelity wireframes were tested with five users from the target segment before moving to high-fidelity prototypes. Iterations focused primarily on reducing the number of steps in the KYC flow and making repayment scheduling more transparent.</p>
+        <!-- A Few Key Screens -->
+        <section aria-labelledby="screens-heading">
+          <h2 id="screens-heading">A Few Key Screens</h2>
+          <div class="screens-grid-4">
+            <img
+              src="images/uj2a8xrkv778zfg7p5l2lj9im0e.png"
+              alt="iris Business DigiOD key screen 1"
+              width="1900"
+              height="3788"
+              loading="lazy"
+              data-zoom
+            >
+            <img
+              src="images/hqffldms6srwmausd16p7zdz8.png"
+              alt="iris Business DigiOD key screen 2"
+              width="1900"
+              height="3788"
+              loading="lazy"
+              data-zoom
+            >
+            <img
+              src="images/bpvcg2vp9dinek7ewsewore745s.png"
+              alt="iris Business DigiOD key screen 3"
+              width="1900"
+              height="3788"
+              loading="lazy"
+              data-zoom
+            >
+            <img
+              src="images/abnrcdlsq1rbwutyltfw7f3s1qs.png"
+              alt="iris Business DigiOD key screen 4"
+              width="1900"
+              height="3788"
+              loading="lazy"
+              data-zoom
+            >
+          </div>
         </section>
 
-        <section>
-          <h2>The Solution</h2>
-          <p>The final design integrates DigiOD as a contextual feature within the existing cash-flow dashboard — surfaced at moments when the user's balance is low, rather than buried in a product menu. This reduced time-to-application by keeping the feature in context.</p>
-          <p>The application flow was condensed to five steps with progress saved at each stage, allowing users to complete KYC verification across multiple sessions. The active facility view uses a simple visual metaphor — a usage bar — to make the current utilisation immediately legible.</p>
+        <!-- Final Outcome -->
+        <section aria-labelledby="outcome-heading">
+          <h2 id="outcome-heading">Final Outcome</h2>
+          <p>
+            After implementing the design, I regularly checked in with developers (YES BANK handles development) to ensure the design was executed as I&rsquo;d envisioned, providing design input and conducting UI quality checks on staging builds whenever required.
+          </p>
+          <p>
+            One problem we faced during this time was feasibility issues in implementing the resume functionality (which further reinforced how design is a non-linear, repetitive loop). While I strongly advocated for pushing on and implementing the feature at launch, it was ultimately decided that the app would move ahead without it for the time being.
+          </p>
+          <p>
+            On the other hand, the design decisions, such as the stepper flow and integrated FAQs, set a new internal standard for how complex features would be implemented in the app. All requirements since have begun adopting similar patterns for their own app features after witnessing DigiOD&rsquo;s implementation.
+          </p>
         </section>
 
-        <section>
-          <h2>Outcome</h2>
-          <p>The feature shipped and contributed to an increase in digital credit uptake within the IRIS Business user base. The project also established a component library for financial product flows that the team has continued to build on.</p>
+        <!-- Reflections & Lessons Learned -->
+        <section aria-labelledby="reflections-heading">
+          <h2 id="reflections-heading">Reflections &amp; Lessons Learned</h2>
+          <p>
+            Designing the DigiOD feature was a valuable lesson in balancing user needs with technical feasibility. Like I mentioned above, due to time constraints, the first release did not include true state-saving (Resume feature) on the back-end. However, by keeping the stepper UI in place, I made my intent clear so that later updates will be able to fully support resuming an application. This taught me the importance of designing with future expansion in mind, even if not all features make the first cut.
+          </p>
+          <p>
+            From a research perspective, I could further reinforce my belief that a short research phase can still yield powerful insights. Discovering early on about users&rsquo; last-minute behavior and unfamiliarity with terms directly influenced my design thought process and likely saved me from going about in a different direction. It reinforced for me that investing time to understand the user&rsquo;s mindset and context is indispensable, especially in financial products.
+          </p>
+          <p>
+            Finally, this project brought to focus once again the impact of clear, simple UX in the fintech domain. By stripping down a complex process to its essentials and guiding the user step by step, I transformed a previously cumbersome experience into one that users will find &ldquo;easy&rdquo; and &ldquo;fast.&rdquo; Seeing busy entrepreneurs benefit from a design I worked on is incredibly rewarding, and it motivates me to tackle future design challenges with the same user-centric approach and attention to detail.
+          </p>
         </section>
 
       </article>
-
     </div>
   </div>
 
@@ -163,15 +819,31 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer__inner">
-      <p class="footer__copy">© 2024 Harold Alan. All rights reserved.</p>
+      <p class="footer__copy">T Harold Alan &middot; YES BANK iris Business DigiOD Case Study</p>
       <ul class="footer__links" role="list">
-        <li><a href="mailto:haroldalan1@gmail.com">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/haroldalan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://www.behance.net/haroldalan" target="_blank" rel="noopener noreferrer">Behance</a></li>
+        <li><a href="https://www.linkedin.com/in/tharoldalan/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></li>
+        <li><a href="https://github.com/haroldalan" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
       </ul>
     </div>
   </div>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Zoomed image preview">
+  <img id="lightbox-img" src="" alt="">
+</dialog>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('img[data-zoom]').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lb.showModal();
+    });
+  });
+  lb.addEventListener('click', () => lb.close());
+</script>
 
 </body>
 </html>
